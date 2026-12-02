@@ -176,7 +176,34 @@ def dashboard(
     tags=["Teste"],
     summary="Pré-visualizar limpeza e análise",
     description="Recebe diretamente uma lista de registros e retorna o resultado da análise sem conectar ou gravar no banco.",
-    openapi_extra={"requestBody": {"content": {"application/json": {"examples": {"clientes": {"summary": "Uma linha de cliente", "value": [{"codigoCliente": "CTI001", "nomeCliente": "Metalúrgica Horizonte", "consultor": "Ana Souza", "segmento": "Indústria", "nivelCliente": "A", "faturamentoAnual": 1850000, "servicosContratados": "Internet Dedicada;Firewall", "status": "Ativo", "dataContratacao": "2025-01-15", "cidade": "Campinas", "uf": "SP"}]}}}}},
+    openapi_extra={
+        "requestBody": {
+            "content": {
+                "application/json": {
+                    "examples": {
+                        "clientes": {
+                            "summary": "Uma linha de cliente",
+                            "value": [
+                                {
+                                    "codigoCliente": "CTI001",
+                                    "nomeCliente": "Metalúrgica Horizonte",
+                                    "consultor": "Ana Souza",
+                                    "segmento": "Indústria",
+                                    "nivelCliente": "A",
+                                    "faturamentoAnual": 1850000,
+                                    "servicosContratados": "Internet Dedicada;Firewall",
+                                    "status": "Ativo",
+                                    "dataContratacao": "2025-01-15",
+                                    "cidade": "Campinas",
+                                    "uf": "SP",
+                                }
+                            ],
+                        }
+                    }
+                }
+            }
+        }
+    },
 )
 def testar(linhas: list[dict[str, Any]]) -> dict:
     """Executa limpeza e análise sem conectar nem gravar no banco."""
