@@ -2,6 +2,7 @@ package com.example.backend_java.controller;
 
 import java.util.List;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
@@ -25,6 +26,7 @@ public class ConsultorController {
     }
 
     @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
     public Consultor criar(@Valid @RequestBody ConsultorDTO dto){
 
         Consultor consultor = new Consultor();
@@ -54,6 +56,7 @@ public class ConsultorController {
     }
 
     @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
     public void remover(@PathVariable Long id) {
         // não precisa retornar nada
     }
